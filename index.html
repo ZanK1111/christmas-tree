@@ -197,21 +197,46 @@
             box-shadow: 0 8px 30px rgba(0,0,0,.6); max-width: 82vw; text-align: center; line-height: 1.5;
         }
         #tree-toast.show { opacity: 1; transform: translate(-50%, 0); }
-    </style><script type="importmap">
-        { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/", "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs" } }
-    </script></head><body><div id="loader"><div class="spinner"></div><div class="loader-text">SYSTEM INITIALIZING</div></div><div id="canvas-container"></div><div id="title-container"><h1 id="display-line1" class="title-line">Merry</h1><h1 id="display-line2" class="title-line">Christmas</h1></div><div id="ui-layer"><div id="top-right-controls"><button class="elegant-btn glass-panel" id="fs-btn" onclick="toggleFullScreen()" style="padding: 6px 12px;">⛶ 全屏显示</button><button class="elegant-btn glass-panel" id="toggle-ui-btn" onclick="toggleUI()" style="padding: 6px 12px;">👁 隐藏界面</button></div><div id="left-sidebar"><div class="top-left-panel glass-panel"><div class="ui-title-main">场景定制</div> 
-                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="share-btn" onclick="shareTree()">🔗 分享我的树</button><button class="elegant-btn" onclick="toggleDiag()">🩺 诊断</button><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted></video><div id="diag"></div><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 20px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 20px;">关闭</button></div></div><div id="mobile-bar">
+        #wx-guide {
+            position: fixed; inset: 0; z-index: 320; display: none; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 24px;
+        }
+        #wx-guide.show { display: flex; }
+        .wx-card {
+            max-width: 360px; width: 100%; background: rgba(16,16,22,0.98); border: 1px solid rgba(212,175,55,0.5);
+            border-radius: 16px; padding: 22px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.7); text-align: center;
+        }
+        .wx-title { color: #ffd966; font-size: 17px; letter-spacing: 1px; margin-bottom: 10px; font-weight: 700; }
+        .wx-text { color: #cfcfd6; font-size: 13px; line-height: 1.75; margin-bottom: 18px; }
+        .wx-text b { color: #ffd966; }
+        .wx-btns { display: flex; gap: 10px; }
+        .wx-btns .elegant-btn { flex: 1; min-height: 40px; font-size: 13px; }
+    </style></head><body><div id="loader"><div class="spinner"></div><div class="loader-text">SYSTEM INITIALIZING</div></div><div id="canvas-container"></div><div id="title-container"><h1 id="display-line1" class="title-line">Merry</h1><h1 id="display-line2" class="title-line">Christmas</h1></div><div id="ui-layer"><div id="top-right-controls"><button class="elegant-btn glass-panel" id="fs-btn" onclick="toggleFullScreen()" style="padding: 6px 12px;">⛶ 全屏显示</button><button class="elegant-btn glass-panel" id="toggle-ui-btn" onclick="toggleUI()" style="padding: 6px 12px;">👁 隐藏界面</button></div><div id="left-sidebar"><div class="top-left-panel glass-panel"><div class="ui-title-main">场景定制</div> 
+                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="share-btn" onclick="shareTree()">🔗 分享我的树</button><button class="elegant-btn" onclick="toggleDiag()">🩺 诊断</button><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted></video><div id="diag"></div><div id="wx-guide">
+            <div class="wx-card">
+                <div class="wx-title">微信里打不开摄像头</div>
+                <div class="wx-text">
+                    微信内置浏览器不允许网页调用摄像头，所以手势识别用不了。<br>
+                    点右上角 <b>···</b> → <b>在浏览器打开</b>，<br>用 Safari / Chrome 打开就能用手势。<br>
+                    <span style="font-size:12px;color:#9aa">（树和按钮在这里照样能看、能点）</span>
+                </div>
+                <div class="wx-btns">
+                    <button class="elegant-btn" onclick="copyTreeLink()">复制网址</button>
+                    <button class="elegant-btn" onclick="hideWxGuide()">先看树</button>
+                </div>
+            </div>
+        </div><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 20px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 20px;">关闭</button></div></div><div id="mobile-bar">
             <button class="mbtn" id="mb-tree"><b>🎄</b><span>聚合</span></button>
             <button class="mbtn" id="mb-scatter"><b>✨</b><span>散开</span></button>
             <button class="mbtn" id="mb-grab"><b>🖼</b><span>抓图</span></button>
             <button class="mbtn" id="mb-cam"><b>📷</b><span>镜头</span></button>
             <button class="mbtn" id="mb-settings"><b>⚙</b><span>设置</span></button>
-        </div><script type="module">import * as THREE from 'three';
-        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; 
-        import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
+        </div><script type="module">import * as THREE from './vendor/three/build/three.module.js';
+        import { EffectComposer } from './vendor/three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from './vendor/three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from './vendor/three/addons/postprocessing/UnrealBloomPass.js';
+        import { RoomEnvironment } from './vendor/three/addons/environments/RoomEnvironment.js'; 
+        import { FilesetResolver, HandLandmarker } from './vendor/mediapipe/vision_bundle.mjs';
 
         // Clean Database Name
 const DB_NAME = "GrandTreeDB_v17_Clean"; 
@@ -472,6 +497,25 @@ window.addEventListener('keydown', (e) => {
         // ---------- 摄像头 / 手势：带可见状态与重试 ----------
         let CAM_STATE = 'idle', camStream = null, camStarting = false;
 
+        // 微信内置浏览器（iOS WKWebView / 安卓 X5）普遍不给网页摄像头权限
+        const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent) && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        window.IS_WECHAT = IS_WECHAT;
+        window.showWxGuide = () => {
+            if (sessionStorage.getItem('wxGuideDismissed') === '1') return;
+            const el = document.getElementById('wx-guide');
+            if (el) el.classList.add('show');
+        };
+        window.hideWxGuide = () => {
+            const el = document.getElementById('wx-guide');
+            if (el) el.classList.remove('show');
+            try { sessionStorage.setItem('wxGuideDismissed', '1'); } catch(e) {}
+        };
+        window.copyTreeLink = async () => {
+            const url = location.origin + location.pathname + location.hash;
+            try { await navigator.clipboard.writeText(url); treeToast('网址已复制，粘贴到 Safari / Chrome 打开'); }
+            catch(e) { window.prompt('复制这个网址，粘贴到浏览器打开：', url); }
+        };
+
         function camHint() {
             switch (CAM_STATE) {
                 case 'live': return STATE.hand.detected
@@ -508,7 +552,11 @@ window.addEventListener('keydown', (e) => {
 
         async function startCamera() {
             if (camStarting) return false;
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setCamState('no-device'); return false; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                setCamState('no-device');
+                if (IS_WECHAT) window.showWxGuide();
+                return false;
+            }
             camStarting = true;
             try {
                 if (camStream) { camStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); camStream = null; }
@@ -528,7 +576,11 @@ window.addEventListener('keydown', (e) => {
                 return true;
             } catch (e) {
                 const n = (e && e.name) || '';
-                if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') {
+                if (IS_WECHAT) {
+                    // 微信里几乎必然是权限被拒 / 接口缺失，直接给「在浏览器打开」的引导
+                    setCamState('denied', '微信内置浏览器不支持，请用 Safari / Chrome');
+                    window.showWxGuide();
+                } else if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') {
                     setCamState('denied', '在地址栏摄像头图标里允许');
                 } else if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') {
                     setCamState('busy', '关掉其他占用摄像头的标签页');
@@ -547,6 +599,7 @@ window.addEventListener('keydown', (e) => {
 
         async function initMediaPipe() {
             await startCamera();
+            if (IS_WECHAT) setTimeout(() => { if (CAM_STATE !== 'live') window.showWxGuide(); }, 6000);
             // iOS Safari 上 GPU delegate 经常初始化失败甚至挂住，直接走 CPU（速度够用）
             const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -949,6 +1002,7 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
             const lines = [
                 '页面: ' + location.host + location.pathname,
                 '安全上下文: ' + (window.isSecureContext ? '是' : '否（摄像头一定失败）'),
+                '环境: ' + (window.IS_WECHAT ? '微信内置浏览器' : '普通浏览器') + (window.__isIOS ? ' / iOS' : ''),
                 'UA: ' + navigator.userAgent.slice(0, 120),
                 '摄像头: ' + CAM_STATE + (msgEl && msgEl.innerText ? ' — ' + msgEl.innerText : ''),
                 'video: readyState=' + (v ? v.readyState : '-') +
